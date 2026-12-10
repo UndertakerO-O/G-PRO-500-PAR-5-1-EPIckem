@@ -35,8 +35,39 @@ the PostgreSQL database and database migrations.
 
 ## Getting Started
 
-Installation and startup commands will be added after the frontend and backend
-applications are initialized.
+### Start PostgreSQL
+
+Copy `.env.example` to `.env` and set a local PostgreSQL password. Keep the
+password in `POSTGRES_PASSWORD` and `DATABASE_URL` in sync.
+
+```bash
+docker compose up -d postgres
+```
+
+### Start the NestJS API
+
+Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL` to the same
+local database. Then run the initial migration and start the API:
+
+```bash
+cd backend
+npm ci
+npx prisma migrate deploy
+npm run start:watch
+```
+
+The API listens on port `3000`. `GET /health` checks that the API can query
+PostgreSQL. Open Prisma Studio with `npm run db:studio` from `backend/`.
+
+### Start the Vue frontend
+
+In a second terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
 
 ## Features
 

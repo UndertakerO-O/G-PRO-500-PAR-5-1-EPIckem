@@ -114,21 +114,21 @@ enum AuditAction {
 }
 
 model User {
-  id               String             @id @default(cuid())
-  email            String             @unique
-  displayName      String
-  passwordHash     String
-  role             UserRole           @default(SPECTATOR)
-  createdAt        DateTime           @default(now())
-  updatedAt        DateTime           @updatedAt
-  memberships      TeamMember[]
-  captainedTeams   Team[]             @relation("TeamCaptain")
-  registrations    Registration[]
-  predictions      Prediction[]
-  pickemAnswers    PickemAnswer[]
-  leaderboard      LeaderboardEntry[]
-  auditLogs        AuditLog[]         @relation("AuditActor")
-  createdTournaments Tournament[]     @relation("TournamentCreator")
+  id                 String             @id @default(cuid())
+  email              String             @unique
+  displayName        String
+  passwordHash       String
+  role               UserRole           @default(SPECTATOR)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  memberships        TeamMember[]
+  captainedTeams     Team[]             @relation("TeamCaptain")
+  registrations      Registration[]
+  predictions        Prediction[]
+  pickemAnswers      PickemAnswer[]
+  leaderboard        LeaderboardEntry[]
+  auditLogs          AuditLog[]         @relation("AuditActor")
+  createdTournaments Tournament[]       @relation("TournamentCreator")
 }
 
 model Game {
@@ -142,50 +142,50 @@ model Game {
 }
 
 model StatisticDefinition {
-  id          String   @id @default(cuid())
-  gameId      String
-  key         String
-  label       String
-  valueType   String
-  isPickemUsable Boolean @default(true)
-  game        Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
-  statEntries StatEntry[]
+  id             String      @id @default(cuid())
+  gameId         String
+  key            String
+  label          String
+  valueType      String
+  isPickemUsable Boolean     @default(true)
+  game           Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  statEntries    StatEntry[]
 
   @@unique([gameId, key])
 }
 
 model Tournament {
-  id                String               @id @default(cuid())
-  gameId            String
-  createdById       String
-  externalSourceId  String?
-  externalId        String?
-  name              String
-  slug              String               @unique
-  description       String?
-  rules             String?
-  startsAt          DateTime
-  endsAt            DateTime?
-  locationType      LocationType         @default(ONLINE)
-  locationLabel     String?
-  visibility        TournamentVisibility @default(PUBLIC)
-  sourceType        TournamentSourceType @default(INTERNAL)
-  status            TournamentStatus    @default(DRAFT)
-  registrationType  RegistrationType
-  minTeamSize       Int?
-  maxTeamSize       Int?
-  capacity           Int?
-  createdAt         DateTime             @default(now())
-  updatedAt         DateTime             @updatedAt
-  game              Game                 @relation(fields: [gameId], references: [id])
-  createdBy         User                 @relation("TournamentCreator", fields: [createdById], references: [id])
-  externalSource    ExternalSource?      @relation(fields: [externalSourceId], references: [id])
-  stages            Stage[]
-  registrations     Registration[]
-  pickemQuestions   PickemQuestion[]
-  leaderboard       LeaderboardEntry[]
-  auditLogs         AuditLog[]
-  importSyncs       ImportSync[]
+  id               String               @id @default(cuid())
+  gameId           String
+  createdById      String
+  externalSourceId String?
+  externalId       String?
+  name             String
+  slug             String               @unique
+  description      String?
+  rules            String?
+  startsAt         DateTime
+  endsAt           DateTime?
+  locationType     LocationType         @default(ONLINE)
+  locationLabel    String?
+  visibility       TournamentVisibility @default(PUBLIC)
+  sourceType       TournamentSourceType @default(INTERNAL)
+  status           TournamentStatus     @default(DRAFT)
+  registrationType RegistrationType
+  minTeamSize      Int?
+  maxTeamSize      Int?
+  capacity         Int?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  game             Game                 @relation(fields: [gameId], references: [id])
+  createdBy        User                 @relation("TournamentCreator", fields: [createdById], references: [id])
+  externalSource   ExternalSource?      @relation(fields: [externalSourceId], references: [id])
+  stages           Stage[]
+  registrations    Registration[]
+  pickemQuestions  PickemQuestion[]
+  leaderboard      LeaderboardEntry[]
+  auditLogs        AuditLog[]
+  importSyncs      ImportSync[]
 
   @@unique([externalSourceId, externalId])
   @@index([gameId, status])
@@ -203,24 +203,24 @@ model ExternalSource {
 }
 
 model ImportSync {
-  id               String          @id @default(cuid())
+  id               String         @id @default(cuid())
   tournamentId     String
   externalSourceId String
   status           String
-  startedAt        DateTime        @default(now())
+  startedAt        DateTime       @default(now())
   finishedAt       DateTime?
   errorMessage     String?
-  tournament       Tournament      @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
-  externalSource   ExternalSource  @relation(fields: [externalSourceId], references: [id])
+  tournament       Tournament     @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  externalSource   ExternalSource @relation(fields: [externalSourceId], references: [id])
 }
 
 model Team {
-  id            String       @id @default(cuid())
+  id            String         @id @default(cuid())
   name          String
   captainId     String
-  inviteCode    String       @unique
-  createdAt     DateTime     @default(now())
-  captain       User         @relation("TeamCaptain", fields: [captainId], references: [id])
+  inviteCode    String         @unique
+  createdAt     DateTime       @default(now())
+  captain       User           @relation("TeamCaptain", fields: [captainId], references: [id])
   members       TeamMember[]
   registrations Registration[]
 }
@@ -236,17 +236,17 @@ model TeamMember {
 }
 
 model Registration {
-  id           String             @id @default(cuid())
-  tournamentId String
-  userId       String?
-  teamId       String?
-  seed         Int?
-  status       RegistrationStatus @default(PENDING)
-  createdAt    DateTime           @default(now())
-  tournament   Tournament         @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
-  user         User?              @relation(fields: [userId], references: [id])
-  team         Team?              @relation(fields: [teamId], references: [id])
-  matchSides   MatchSide[]
+  id            String             @id @default(cuid())
+  tournamentId  String
+  userId        String?
+  teamId        String?
+  seed          Int?
+  status        RegistrationStatus @default(PENDING)
+  createdAt     DateTime           @default(now())
+  tournament    Tournament         @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  user          User?              @relation(fields: [userId], references: [id])
+  team          Team?              @relation(fields: [teamId], references: [id])
+  matchSides    MatchSide[]
   poolStandings PoolStanding[]
 
   @@unique([tournamentId, userId])
@@ -254,40 +254,40 @@ model Registration {
 }
 
 model Stage {
-  id                String      @id @default(cuid())
-  tournamentId      String
-  name              String
-  position          Int
-  format            StageFormat
-  status            StageStatus @default(DRAFT)
-  bestOf            Int         @default(1)
-  pointsWin         Int         @default(3)
-  pointsDraw        Int         @default(1)
-  pointsLoss        Int         @default(0)
-  tiebreakerRules   Json?
-  startsAt          DateTime?
-  tournament        Tournament  @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
-  pools             Pool[]
-  matches           Match[]
+  id                 String              @id @default(cuid())
+  tournamentId       String
+  name               String
+  position           Int
+  format             StageFormat
+  status             StageStatus         @default(DRAFT)
+  bestOf             Int                 @default(1)
+  pointsWin          Int                 @default(3)
+  pointsDraw         Int                 @default(1)
+  pointsLoss         Int                 @default(0)
+  tiebreakerRules    Json?
+  startsAt           DateTime?
+  tournament         Tournament          @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  pools              Pool[]
+  matches            Match[]
   qualificationRules QualificationRule[]
 
   @@unique([tournamentId, position])
 }
 
 model Pool {
-  id       String         @id @default(cuid())
-  stageId  String
-  name     String
-  position Int
-  stage    Stage          @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  id        String         @id @default(cuid())
+  stageId   String
+  name      String
+  position  Int
+  stage     Stage          @relation(fields: [stageId], references: [id], onDelete: Cascade)
   standings PoolStanding[]
-  matches  Match[]
+  matches   Match[]
 
   @@unique([stageId, position])
 }
 
 model PoolStanding {
-  poolId         String       
+  poolId         String
   registrationId String
   played         Int          @default(0)
   wins           Int          @default(0)
@@ -302,29 +302,29 @@ model PoolStanding {
 }
 
 model QualificationRule {
-  id            String @id @default(cuid())
+  id            String  @id @default(cuid())
   stageId       String
   sourcePoolId  String?
   targetStageId String?
   maxRank       Int
   targetSlot    Int?
-  stage         Stage  @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  stage         Stage   @relation(fields: [stageId], references: [id], onDelete: Cascade)
 }
 
 model Match {
-  id          String      @id @default(cuid())
+  id          String       @id @default(cuid())
   stageId     String
   poolId      String?
   round       Int
   position    Int
-  bestOf      Int         @default(1)
+  bestOf      Int          @default(1)
   scheduledAt DateTime?
   startedAt   DateTime?
   endedAt     DateTime?
-  status      MatchStatus @default(PENDING)
-  version     Int         @default(1)
-  stage       Stage       @relation(fields: [stageId], references: [id], onDelete: Cascade)
-  pool        Pool?       @relation(fields: [poolId], references: [id])
+  status      MatchStatus  @default(PENDING)
+  version     Int          @default(1)
+  stage       Stage        @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  pool        Pool?        @relation(fields: [poolId], references: [id])
   sides       MatchSide[]
   games       MatchGame[]
   predictions Prediction[]
@@ -373,25 +373,25 @@ model StatEntry {
 }
 
 model Prediction {
-  id              String           @id @default(cuid())
-  matchId         String
-  userId          String
+  id                            String           @id @default(cuid())
+  matchId                       String
+  userId                        String
   predictedWinnerRegistrationId String?
-  predictedHomeScore Int?
-  predictedAwayScore Int?
-  status          PredictionStatus @default(OPEN)
-  pointsAwarded   Int              @default(0)
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
-  match           Match            @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  predictedHomeScore            Int?
+  predictedAwayScore            Int?
+  status                        PredictionStatus @default(OPEN)
+  pointsAwarded                 Int              @default(0)
+  createdAt                     DateTime         @default(now())
+  updatedAt                     DateTime         @updatedAt
+  match                         Match            @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user                          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([matchId, userId])
   @@index([userId, status])
 }
 
 model PickemQuestion {
-  id              String        @id @default(cuid())
+  id              String         @id @default(cuid())
   tournamentId    String
   title           String
   description     String?
@@ -401,23 +401,23 @@ model PickemQuestion {
   correctAnswer   Json?
   points          Int
   closesAt        DateTime
-  status          PickemStatus  @default(DRAFT)
+  status          PickemStatus   @default(DRAFT)
   resolvedAt      DateTime?
   cancelledReason String?
-  tournament      Tournament    @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournament      Tournament     @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
   answers         PickemAnswer[]
 }
 
 model PickemAnswer {
-  id          String         @id @default(cuid())
-  questionId  String
-  userId      String
-  answer      Json
-  isCorrect   Boolean?
-  pointsAwarded Int           @default(0)
-  createdAt   DateTime       @default(now())
-  question    PickemQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String         @id @default(cuid())
+  questionId    String
+  userId        String
+  answer        Json
+  isCorrect     Boolean?
+  pointsAwarded Int            @default(0)
+  createdAt     DateTime       @default(now())
+  question      PickemQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([questionId, userId])
 }

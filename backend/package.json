@@ -10,8 +10,11 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
-    "test": "node --test",
+    "test": "TS_NODE_PROJECT=tsconfig.test.json node --require ts-node/register --test test/*.spec.ts",
     "build": "prisma validate && prisma generate && tsc -p tsconfig.build.json"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
   },
   "dependencies": {
     "@nestjs/common": "11.1.3",

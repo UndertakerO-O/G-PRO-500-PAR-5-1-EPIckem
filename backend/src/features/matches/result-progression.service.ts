@@ -1,5 +1,10 @@
 import { ConflictException, Injectable } from '@nestjs/common';
-import { MatchStatus, Prisma, StageFormat } from '@prisma/client';
+import {
+  MatchSideResult,
+  MatchStatus,
+  Prisma,
+  StageFormat,
+} from '@prisma/client';
 
 @Injectable()
 export class ResultProgressionService {
@@ -11,7 +16,7 @@ export class ResultProgressionService {
       position: number;
       format: StageFormat;
     },
-    winnerRegistrationId: string,
+    winnerRegistrationId: string | null,
   ): Promise<void> {
     if (match.format !== StageFormat.SINGLE_ELIMINATION) return;
 
@@ -30,27 +35,28 @@ export class ResultProgressionService {
     if (!targetSide) {
       throw new ConflictException('Next bracket slot is missing');
     }
-    if (
-      nextMatch.status === MatchStatus.COMPLETED &&
-      targetSide.registrationId !== winnerRegistrationId
-    ) {
-      throw new ConflictException(
-        'Cannot change the winner after the next match has completed',
-      );
-    }
-    if (
-      nextMatch.status === MatchStatus.LIVE &&
-      targetSide.registrationId !== winnerRegistrationId
-    ) {
-      throw new ConflictException(
-        'Cannot change the winner after the next match has started',
-      );
-    }
     if (targetSide.registrationId === winnerRegistrationId) return;
+
+    // The participant change invalidates this match's result and every
+    // downstream result that depended on its former winner.
+    await this.advance(
+      tx,
+      {
+        stageId: nextMatch.stageId,
+        round: nextMatch.round,
+        position: nextMatch.position,
+        format: match.format,
+      },
+      null,
+    );
 
     await tx.matchSide.update({
       where: { id: targetSide.id },
-      data: { registrationId: winnerRegistrationId },
+      data: {
+        registrationId: winnerRegistrationId,
+        score: 0,
+        result: MatchSideResult.PENDING,
+      },
     });
     const hasTwoParticipants = nextMatch.sides.every(
       (side) =>
@@ -62,8 +68,14 @@ export class ResultProgressionService {
       where: { id: nextMatch.id },
       data: {
         status: hasTwoParticipants ? MatchStatus.READY : MatchStatus.PENDING,
+        startedAt: null,
+        endedAt: null,
         version: { increment: 1 },
       },
+    });
+    await tx.matchSide.updateMany({
+      where: { matchId: nextMatch.id, id: { not: targetSide.id } },
+      data: { score: 0, result: MatchSideResult.PENDING },
     });
   }
 }

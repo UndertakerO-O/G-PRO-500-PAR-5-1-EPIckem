@@ -43,8 +43,11 @@ function validateInput(input: CreateStageDto): Date | null {
   positiveInteger(input.bestOf, 'bestOf');
   positiveInteger(input.poolCount, 'poolCount');
 
-  if (input.bestOf !== undefined && input.bestOf % 2 === 0) {
-    throw new BadRequestException('bestOf must be an odd number');
+  if (
+    input.bestOf !== undefined &&
+    ![1, 3, 5].includes(input.bestOf)
+  ) {
+    throw new BadRequestException('bestOf must be 1, 3, or 5');
   }
   for (const [field, value] of [
     ['pointsWin', input.pointsWin],

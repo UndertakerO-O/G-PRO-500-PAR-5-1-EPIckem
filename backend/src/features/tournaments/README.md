@@ -11,5 +11,7 @@ Planned files:
   registration mode, capacity, and description.
 - `dto/update-tournament.dto.ts` — editable tournament properties.
 
-Suggested routes: `POST /tournaments`, `GET /tournaments`, and
-`GET /tournaments/:id`.
+Routes: `POST /tournaments`, `GET /tournaments`, `GET /tournaments/:id`, and
+`PATCH /tournaments/:id`. Creation requires `gameId`, `createdById`, `name`,
+`startsAt`, and `registrationType`; the slug is generated from the name unless
+provided. Only internal tournaments are returned by these endpoints.

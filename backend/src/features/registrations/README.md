@@ -10,6 +10,7 @@ Planned files:
 - `registrations.service.ts`
 - `dto/create-registration.dto.ts`
 
-Suggested route: `POST /tournaments/:tournamentId/registrations`. Enforce that
-exactly one of `userId` or `teamId` is supplied and reject registration after
-the tournament closes.
+Route: `POST /tournaments/:tournamentId/registrations`. The body contains
+exactly one of `userId` or `teamId` and an optional positive `seed`. The
+participant type must match the tournament, and registration is confirmed
+immediately. Reject registration after the tournament closes or a stage exists.

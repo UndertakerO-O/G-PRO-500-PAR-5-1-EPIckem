@@ -11,5 +11,7 @@ Planned files:
   deterministic seed placement.
 - `formats/round-robin.generator.ts` — one meeting per pair in each pool.
 
-Suggested route: `POST /tournaments/:tournamentId/stages`. Keep each format
-generator independent so its pairing rules can be tested separately.
+Route: `POST /tournaments/:tournamentId/stages`. The body requires `name` and
+`format` (`SINGLE_ELIMINATION` or `ROUND_ROBIN`); `poolCount` is optional for
+round robin. Each format generator is independent so its pairing rules can be
+tested separately.

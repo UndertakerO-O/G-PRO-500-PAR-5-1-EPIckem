@@ -2,9 +2,8 @@
 
 Sports prediction application developed as part of the EPIckem project.
 
-> The project specification PDF is not yet available in the repository. This
-> README is a starting point and will be completed with the required features,
-> business rules, and delivery criteria from the specification.
+This repository contains the public mirror used for development. The project
+specification and follow-up requirements define the complete feature scope.
 
 ## Technology Stack
 
@@ -29,8 +28,8 @@ the PostgreSQL database and database migrations.
 
 ## Prerequisites
 
-- Node.js (version to be defined)
-- npm or pnpm (to be defined)
+- Node.js 22
+- npm
 - PostgreSQL
 
 ## Getting Started
@@ -58,6 +57,7 @@ npm run start:watch
 
 The API listens on port `3000`. `GET /health` checks that the API can query
 PostgreSQL. Open Prisma Studio with `npm run db:studio` from `backend/`.
+Load the sample tournaments locally with `npx prisma db seed` from `backend/`.
 
 ### Start the Vue frontend
 
@@ -89,6 +89,34 @@ DATABASE_URL="postgresql://user:password@localhost:5432/epickem?schema=public"
 ```
 
 Never commit files that contain secrets (`.env`).
+
+## CI and Deployment
+
+GitHub Actions runs the frontend and backend tests and builds on pull requests
+and pushes to `main`. A successful `main` build deploys the frontend to GitHub
+Pages. The backend deployment is defined in `render.yaml`; Render deploys it
+after the repository checks pass. The API container applies Prisma migrations
+and seeds two demo tournaments when it starts for the first time.
+
+To configure the backend deployment:
+
+1. Create a PostgreSQL project with a managed provider such as Neon and choose
+   the Frankfurt region. Copy its direct PostgreSQL connection string; keep it
+   private.
+2. In Render, create a Blueprint from this repository and select `render.yaml`.
+   When prompted, provide the database connection string as `DATABASE_URL` and
+   `https://undertakero-o.github.io` as `FRONTEND_ORIGIN`. Render stores the
+   database URL as a service secret; it is not committed to GitHub.
+3. In the GitHub repository settings, add the Actions variable `API_BASE_URL`
+   with the deployed Render API URL, such as `https://epickem-api.onrender.com`.
+   The frontend deployment will then build with the correct API address.
+4. After the first deployment, check the API's `/health` endpoint. It should
+   return `{"status":"ok","database":"connected"}`.
+
+The frontend includes a local preview with sample tournament data if the API
+is not configured yet. Free hosting plans can sleep or impose storage and usage
+limits; check the provider's current plan details before using the deployment
+for a long-lived demonstration.
 
 ## Documentation to Add
 

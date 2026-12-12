@@ -10,4 +10,10 @@ Planned files:
 - `games.service.ts` — Prisma-backed game operations.
 - `dto/create-game.dto.ts` — validated game creation input.
 
-Keep game CRUD separate from tournament bracket logic.
+Routes:
+
+- `POST /games` with `{ "name": "...", "description": "..." }`.
+- `GET /games`.
+
+Names are unique; duplicate creation returns `409 Conflict`. Keep game CRUD
+separate from tournament bracket logic.

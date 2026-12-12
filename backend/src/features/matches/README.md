@@ -9,6 +9,7 @@ Planned files:
 - `result-progression.service.ts` — move a winner into the next bracket slot
   within a database transaction.
 
-Suggested routes: `GET /stages/:stageId/matches` and
-`PATCH /matches/:matchId/result`. Record score changes in `AuditLog` and update
-the bracket atomically.
+Routes: `GET /stages/:stageId/matches` and `PATCH /matches/:matchId/result`.
+The result body contains two `{ "slot": 1, "score": 2 }` entries in `scores`
+and an optional `actorId`. Score changes are recorded in `AuditLog`, and
+single-elimination progression is atomic.

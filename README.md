@@ -98,6 +98,9 @@ Pages. The backend deployment is defined in `render.yaml`; Render deploys it
 after the repository checks pass. The API container applies Prisma migrations
 and seeds two demo tournaments when it starts for the first time.
 
+The live frontend is available at
+[https://undertakero-o.github.io/EPIckem/](https://undertakero-o.github.io/EPIckem/).
+
 To configure the backend deployment:
 
 1. Create a PostgreSQL project with a managed provider such as Neon and choose

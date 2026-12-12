@@ -7,5 +7,6 @@ Planned files:
 - `standings.module.ts`, `standings.controller.ts`, `standings.service.ts`
 - `tiebreakers/` — later rules for head-to-head and other tie resolution.
 
-Suggested route: `GET /stages/:stageId/standings`. Start with configured win,
-draw, and loss points and keep ordering deterministic.
+Route: `GET /stages/:stageId/standings`. Standings use configured win, draw,
+and loss points, then wins, score difference, participant name, and registration
+ID for deterministic ordering.

@@ -67,6 +67,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify deployment image
+        run: docker build --tag epickem-backend:ci .
+
   sync-repository:
     name: Sync to school repository
     runs-on: ubuntu-latest
